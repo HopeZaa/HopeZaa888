@@ -1,0 +1,80 @@
+"use strict";
+
+const navLinks = document.querySelectorAll(".primary-nav a");
+
+function updateNavigation() {
+  const activeHash = window.location.hash || "#home";
+
+  for (const link of navLinks) {
+    if (link.hash === activeHash) {
+      link.setAttribute("aria-current", "location");
+    } else {
+      link.removeAttribute("aria-current");
+    }
+  }
+}
+
+window.addEventListener("hashchange", updateNavigation);
+updateNavigation();
+
+const ticker = document.querySelector(".ticker");
+const tickerToggle = ticker.querySelector(".ticker__toggle");
+const bannerToggle = document.querySelector(".banner-toggle");
+const animatedSources = document.querySelectorAll(".banner picture source");
+const animatedAds = ["facebook", "instagram", "gmail"].flatMap((name) => {
+  const basePath = `assets/banners/social/${name}`;
+  const image = document.querySelector(`.floating-ad img[src="${basePath}.png"]`);
+  return image ? [{ image, basePath }] : [];
+});
+const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+let bannersMoving = !motionPreference.matches;
+
+function setTickerMotion(moving) {
+  const label = moving ? "Pause announcements" : "Resume announcements";
+  ticker.dataset.moving = String(moving);
+  tickerToggle.setAttribute("aria-label", label);
+  tickerToggle.title = label;
+}
+
+tickerToggle.addEventListener("click", () => {
+  setTickerMotion(ticker.dataset.moving !== "true");
+});
+
+function setBannerMotion(moving) {
+  bannersMoving = moving;
+  for (const source of animatedSources) {
+    source.media = moving ? "all" : "not all";
+  }
+  const adFormat = moving ? "gif" : "png";
+  for (const { image, basePath } of animatedAds) {
+    image.src = `${basePath}.${adFormat}`;
+  }
+  bannerToggle.textContent = moving ? "Pause banners" : "Play banners";
+}
+
+bannerToggle.addEventListener("click", () => setBannerMotion(!bannersMoving));
+motionPreference.addEventListener("change", (event) => {
+  setTickerMotion(!event.matches);
+  setBannerMotion(!event.matches);
+});
+setTickerMotion(!motionPreference.matches);
+setBannerMotion(bannersMoving);
+tickerToggle.hidden = false;
+bannerToggle.hidden = false;
+
+const adButtons = Array.from(document.querySelectorAll("[data-close-ad]"));
+const footerLink = document.querySelector("#back-to-top");
+
+for (const [index, button] of adButtons.entries()) {
+  const ad = button.closest("[data-ad]");
+  button.addEventListener("click", () => {
+    const returnFocus = button.matches(":focus-visible");
+    ad.hidden = true;
+
+    if (returnFocus) {
+      const nextButton = adButtons.slice(index + 1).find((candidate) => candidate.getClientRects().length);
+      (nextButton || footerLink).focus();
+    }
+  });
+  ad.hidden = false;
+}
