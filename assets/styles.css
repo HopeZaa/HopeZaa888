@@ -512,45 +512,37 @@ button {
   --ad-ratio: 728 / 90;
 }
 
+.ad--placeholder {
+  border-color: #d4d4d4;
+  background: #fff;
+}
+
 .ad--placeholder .ad__space {
   display: grid;
   place-items: center;
   padding: 0.55rem 0.75rem;
-  color: #ffe5ac;
+  background: #fff;
+  color: #181818;
   font-family: "Russo One", Kanit, system-ui, sans-serif;
   line-height: 1.2;
   text-align: center;
 }
 
-.ad--inline.ad--placeholder {
-  border-color: #af6d37;
-  background: #3c1314;
-}
-
 .ad--inline.ad--placeholder .ad__space {
-  background:
-    linear-gradient(90deg, #391516 0%, #651f22 50%, #391516 100%);
   font-size: clamp(1rem, 2.4vw, 1.5rem);
   letter-spacing: 0.02em;
-  text-shadow: 0 2px 0 #29090a;
-}
-
-.side-ads .ad--placeholder {
-  border-color: #6e4b29;
 }
 
 .side-ads .ad--placeholder .ad__space {
   position: relative;
   padding-inline: 1.15rem;
-  background:
-    repeating-linear-gradient(135deg, #2e211c, #2e211c 6px, #30231e 6px, #30231e 12px);
   font-size: clamp(0.875rem, 1.4vw, 1.1rem);
 }
 
 .side-ads .ad--placeholder .ad__space::before {
   position: absolute;
   inset: 0.55rem;
-  border: 1px dashed #b38249;
+  border: 1px dashed #979797;
   content: "";
   pointer-events: none;
 }
