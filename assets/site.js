@@ -62,6 +62,23 @@ setBannerMotion(bannersMoving);
 tickerToggle.hidden = false;
 bannerToggle.hidden = false;
 
+const adPlaceholders = [
+  { selector: ".ad--inline", text: "More Project Soon", label: "Upcoming projects" },
+  { selector: ".ad--rail-square, .ad--rail-tall", text: "Ad Space Available" },
+];
+
+for (const { selector, text, label } of adPlaceholders) {
+  for (const ad of document.querySelectorAll(selector)) {
+    const space = ad.querySelector(".ad__space:empty");
+    if (!space) continue;
+
+    ad.classList.add("ad--placeholder");
+    space.textContent = text;
+    space.removeAttribute("aria-hidden");
+    if (label) ad.setAttribute("aria-label", label);
+  }
+}
+
 const adButtons = Array.from(document.querySelectorAll("[data-close-ad]"));
 const footerLink = document.querySelector("#back-to-top");
 
