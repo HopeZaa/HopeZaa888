@@ -515,13 +515,14 @@ button {
 .floating-ad {
   position: fixed;
   z-index: 4;
-  bottom: var(--dock-bottom);
   box-shadow: 0 0 0 1px #141414;
 }
 
 .floating-ad--side {
   --ad-ratio: 120 / 360;
+  top: 50%;
   width: var(--side-ad-width);
+  transform: translateY(-50%);
 }
 
 .floating-ad--left {
@@ -534,6 +535,7 @@ button {
 
 .floating-ad--wide {
   --ad-ratio: 600 / 90;
+  bottom: var(--dock-bottom);
   left: calc(var(--ad-edge-left) + var(--side-ad-width) + 0.5rem);
   right: calc(var(--ad-edge-right) + var(--side-ad-width) + 0.5rem);
   max-width: 37.5rem;
