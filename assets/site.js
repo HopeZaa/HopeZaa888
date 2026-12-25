@@ -17,6 +17,22 @@ function updateNavigation() {
 window.addEventListener("hashchange", updateNavigation);
 updateNavigation();
 
+document.querySelector("#projects .banner-stack")?.insertAdjacentHTML("beforeend", `
+  <a class="banner" href="https://neurotap.pages.dev/" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="assets/banners/animated/10_NeuroTap.gif">
+      <img src="assets/banners/10_NeuroTap.jpg" width="960" height="208" alt="NeuroTap" loading="lazy" decoding="async">
+    </picture>
+  </a>
+`);
+
+document.querySelector('[aria-labelledby="project-details-title"] .detail-list')?.insertAdjacentHTML("beforeend", `
+  <div>
+    <dt>NeuroTap</dt>
+    <dd>Camera-controlled rhythm game with fingertip gestures, 12 original tracks, and three difficulty levels</dd>
+  </div>
+`);
+
 const ticker = document.querySelector(".ticker");
 const tickerToggle = ticker.querySelector(".ticker__toggle");
 const bannerToggle = document.querySelector(".banner-toggle");
