@@ -22,3 +22,7 @@ python3 -m http.server 4173 --bind 127.0.0.1 --directory public
 - แก้ปลายทางที่ `href` ของ `<a class="banner">` ใน `public/index.html` แต่ละลิงก์เปิดในแท็บใหม่
 - เพิ่มรูปจริงใน `.ad__space` ใน `public/index.html` โดยใส่ `alt` ให้รูปและนำ `aria-hidden` ออกจากช่องนั้น อัตราส่วนอยู่ที่ `--ad-ratio` ใน `public/assets/styles.css`
 - โฆษณาลอยมีแถบซ้าย–ขวา (120×360) และแถบกลางขอบล่างหนึ่งแถบ (600×90) จอแคบจะแสดงเฉพาะแถบล่าง ปุ่ม × ปิดแต่ละช่องแยกกันและแสดงใหม่เมื่อโหลดหน้า
+
+## ผู้ดูแลโปรเจกต์
+
+<a href="https://github.com/HopeZaa"><img src="https://avatars.githubusercontent.com/u/123790678?s=64&amp;v=4" width="32" height="32" alt=""> @HopeZaa</a>
